@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archpipe.dev/schemas/handoff/tool-manifest.schema.json",
+  "title": "ArchPipe Tool Package Manifest",
+  "description": "Machine-readable metadata for a per-tool package. Lives at tools/<tool-name>/manifest.yaml. See ADR-001 and ADR-003.",
+  "type": "object",
+  "required": [
+    "name",
+    "version",
+    "upstream",
+    "category",
+    "stage",
+    "binaries",
+    "agent_scope",
+    "addon"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Tool package name (matches the directory name)."
+    },
+    "version": {
+      "type": "string",
+      "description": "Tool's version (typically matches upstream's version)."
+    },
+    "upstream": {
+      "type": "object",
+      "required": ["repo", "pinned_sha", "license"],
+      "properties": {
+        "repo": {"type": "string", "format": "uri"},
+        "pinned_sha": {"type": "string"},
+        "license": {"type": "string"}
+      }
+    },
+    "category": {
+      "type": "string",
+      "description": "Coarse classification (e.g., simulation, synthesis, verification, profiling)."
+    },
+    "stage": {
+      "type": "string",
+      "description": "Pipeline stage this tool belongs to."
+    },
+    "binaries": {
+      "type": "array",
+      "description": "Binary paths relative to the tool package root.",
+      "items": {"type": "string"}
+    },
+    "provides_skills": {
+      "type": "array",
+      "description": "Files that contain agent-facing documentation.",
+      "items": {"type": "string"},
+      "default": ["SKILL.md"]
+    },
+    "schemas": {
+      "type": "object",
+      "properties": {
+        "input": {"type": "string"},
+        "results": {"type": "string"}
+      }
+    },
+    "agent_scope": {
+      "type": "object",
+      "description": "What an agent sees when invoked to work on this tool.",
+      "properties": {
+        "paths": {
+          "type": "array",
+          "description": "Filesystem paths the agent should be able to read.",
+          "items": {"type": "string"}
+        },
+        "env": {
+          "type": "object",
+          "description": "Environment variables to set for the agent's session.",
+          "additionalProperties": {"type": "string"}
+        },
+        "path_additions": {
+          "type": "array",
+          "description": "Directories to prepend to PATH.",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "disk_size_mb": {
+      "type": "integer",
+      "description": "Approximate installed disk size in megabytes."
+    },
+    "gpu_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "addon": {
+      "type": "boolean",
+      "description": "True if this is an add-on (installed via 'archpipe install'); false if part of the core image."
+    },
+    "depends_on": {
+      "type": "array",
+      "description": "Other tool packages this depends on.",
+      "items": {"type": "string"}
+    },
+    "determinism_class": {
+      "type": "string",
+      "enum": ["deterministic", "stochastic-bounded", "wall-clock-dependent"],
+      "description": "Default determinism class for runs of this tool. See ADR-006."
+    },
+    "timeout_policy": {
+      "type": "object",
+      "description": "Timeout configuration. See the timeouts discussion in CLAUDE.md.",
+      "properties": {
+        "wall_clock_max": {"type": "string"},
+        "no_progress_max": {"type": "string"},
+        "expected_duration": {"type": "string"},
+        "progress_signal": {
+          "type": "object",
+          "properties": {
+            "type": {"type": "string", "enum": ["stdout_pattern", "log_file_watcher", "heartbeat_hook"]},
+            "pattern": {"type": "string"},
+            "path": {"type": "string"},
+            "interval_warning": {"type": "string"},
+            "interval_kill": {"type": "string"}
+          }
+        }
+      }
+    },
+    "failure_policy": {
+      "type": "object",
+      "description": "How to react to tool failures. See the failure-handling discussion in CLAUDE.md."
+    }
+  },
+  "additionalProperties": false
+}

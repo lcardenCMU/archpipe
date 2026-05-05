@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archpipe.dev/schemas/handoff/manifest.schema.json",
+  "title": "ArchPipe Handoff Manifest",
+  "description": "Metadata for a single pipeline-stage run, recorded in manifest.json. See ADR-003 and ADR-006.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "tool_name",
+    "tool_version",
+    "tool_binary_hash",
+    "pipeline_git_sha",
+    "project_git_sha",
+    "input_hashes",
+    "container_image_digest",
+    "started_at",
+    "completed_at",
+    "status",
+    "determinism_class"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "Semver version of this manifest schema. Major version mismatch is rejected by readers.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "Globally unique run identifier (UUID v4 recommended).",
+      "format": "uuid"
+    },
+    "tool_name": {
+      "type": "string",
+      "description": "Name of the tool that produced this run (matches a tool package directory name)."
+    },
+    "tool_version": {
+      "type": "string",
+      "description": "Tool's reported version string (from --version, VERSION file, etc.)."
+    },
+    "tool_binary_hash": {
+      "type": "string",
+      "description": "SHA256 of the primary tool binary at run time.",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "pipeline_git_sha": {
+      "type": "string",
+      "description": "Git SHA of the ArchPipe repository at run time.",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "project_git_sha": {
+      "type": "string",
+      "description": "Git SHA of the user's project repository at run time.",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "input_hashes": {
+      "type": "object",
+      "description": "Map of input file path (relative to inputs/) to SHA256 hash.",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "random_seeds": {
+      "type": "object",
+      "description": "All random seeds set during the run. Required for reproducibility of stochastic stages.",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "pdk_version": {
+      "type": "string",
+      "description": "PDK identifier and version, for synthesis stages."
+    },
+    "config_resolved": {
+      "type": "object",
+      "description": "The merged config (defaults + project overrides + CLI overrides) actually used."
+    },
+    "container_image_digest": {
+      "type": "string",
+      "description": "Docker image digest of the ArchPipe image used. Format: 'sha256:...'.",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "host_fingerprint": {
+      "type": "object",
+      "description": "Informational host metadata. Not part of strict reproducibility contract.",
+      "properties": {
+        "kernel": {"type": "string"},
+        "cpu_model": {"type": "string"},
+        "memory_gb": {"type": "number"}
+      }
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Run start timestamp (ISO 8601, UTC)."
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Run completion timestamp (ISO 8601, UTC)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "failed", "cancelled", "partial"],
+      "description": "Run outcome."
+    },
+    "determinism_class": {
+      "type": "string",
+      "enum": ["deterministic", "stochastic-bounded", "wall-clock-dependent"],
+      "description": "How reproducibility applies to this run. See ADR-006."
+    },
+    "parent_runs": {
+      "type": "array",
+      "description": "Run IDs whose outputs this run consumed.",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    "agent_sessions": {
+      "type": "array",
+      "description": "Agent session IDs that contributed to this run.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failure_info": {
+      "type": "object",
+      "description": "Populated when status is failed, cancelled, or partial.",
+      "properties": {
+        "error_class": {"type": "string"},
+        "error_message": {"type": "string"},
+        "exit_code": {"type": "integer"}
+      }
+    }
+  },
+  "additionalProperties": false
+}

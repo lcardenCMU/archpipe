@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+venv/
+env/
+.venv/
+.env
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+
+# ArchPipe-specific
+*.log
+*.tmp
+*.local
+secrets.env
+.archpipe/
+spikes/*/shared-handoff/
+spikes/*/runs/
+spikes/*/work/
+spikes/*/designer-workspace/
+spikes/*/verifier-workspace/
+
+# Container artifacts
+*.tar
+*.tar.gz
+
+# Don't ignore these
+!.gitkeep
+!.github/

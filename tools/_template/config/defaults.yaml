@@ -1,0 +1,13 @@
+# config/defaults.yaml — <Tool Name>
+# Default config values applied by the wrapper when the user doesn't override.
+# Validated against config/schemas/input.schema.json.
+#
+# The merge order at runtime is:
+#   1. This file (lowest precedence).
+#   2. The user's project config at ~/archpipe/projects/<name>/configs/<tool>/<variant>.yaml.
+#   3. CLI overrides (highest precedence).
+
+# REPLACE everything below with the tool's real default config.
+example_setting: default_value
+example_nested:
+  sub_setting: 0

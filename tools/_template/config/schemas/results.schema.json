@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archpipe.dev/schemas/tools/REPLACE/results.schema.json",
+  "title": "REPLACE Tool Results Schema",
+  "description": "JSON Schema for results.csv produced by this tool's wrapper. Replace this with a real schema. Often this extends the relevant stage schema (schemas/results-stages/<stage>.schema.json) with tool-specific fields.",
+  "$ref": "../../../../schemas/results-stages/simulation.schema.json"
+}

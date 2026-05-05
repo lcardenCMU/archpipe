@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archpipe.dev/schemas/results-stages/simulation.schema.json",
+  "title": "ArchPipe Simulation Stage Results",
+  "description": "Schema for results.csv produced by simulation-stage tools (gem5, ChampSim, Sniper, etc.). This is a starter schema for Phase 0; expanded as wrappers are built. Tools may declare additional optional columns specific to themselves.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "rows": {
+      "type": "array",
+      "description": "One row per simulated workload or workload-region.",
+      "items": {
+        "type": "object",
+        "required": [
+          "workload",
+          "instructions_retired",
+          "cycles",
+          "ipc"
+        ],
+        "properties": {
+          "workload": {"type": "string"},
+          "workload_region": {"type": "string"},
+          "instructions_retired": {"type": "integer", "minimum": 0},
+          "cycles": {"type": "integer", "minimum": 0},
+          "ipc": {"type": "number", "minimum": 0},
+          "branch_mispredict_rate": {"type": "number", "minimum": 0, "maximum": 1},
+          "l1d_mpki": {"type": "number", "minimum": 0},
+          "l1i_mpki": {"type": "number", "minimum": 0},
+          "l2_mpki": {"type": "number", "minimum": 0},
+          "l3_mpki": {"type": "number", "minimum": 0},
+          "dram_bandwidth_gbps": {"type": "number", "minimum": 0},
+          "tool_specific": {
+            "type": "object",
+            "description": "Free-form tool-specific extras. Document in the tool's results.schema.json (per-tool extension).",
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

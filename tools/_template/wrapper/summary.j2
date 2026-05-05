@@ -1,0 +1,26 @@
+{# summary.j2 — Jinja template for summary.md
+   The Tier-1 agent fills this in given the raw run data + parsed results.
+   Target: ≤300 words. Replace this template with tool-specific structure when integrating a real tool.
+#}
+# Run Summary: {{ tool_name }} — {{ run_id[:8] }}
+
+**Tool:** {{ tool_name }} v{{ tool_version }}
+**Workload:** {{ workload | default('unspecified') }}
+**Status:** {{ status }}
+**Duration:** {{ duration }}
+
+## Headline Result
+
+{{ headline | default('REPLACE: 1-2 sentence headline summary, agent-filled.') }}
+
+## Key Numbers
+
+{% for k, v in key_results.items() %}- **{{ k }}**: {{ v }}
+{% endfor %}
+
+## Notes
+
+{{ notes | default('REPLACE: anything worth noting about this run, agent-filled.') }}
+
+---
+*Reproducibility: pipeline {{ pipeline_git_sha[:8] }}, project {{ project_git_sha[:8] }}, image {{ container_image_digest[:14] }}*

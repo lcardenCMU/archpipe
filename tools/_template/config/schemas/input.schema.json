@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archpipe.dev/schemas/tools/REPLACE/input.schema.json",
+  "title": "REPLACE Tool Input Config Schema",
+  "description": "JSON Schema for valid input configs for this tool. Replace this entire file with the tool's real schema.",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "example_setting": {
+      "type": "string"
+    },
+    "example_nested": {
+      "type": "object",
+      "properties": {
+        "sub_setting": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

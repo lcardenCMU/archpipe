@@ -1,0 +1,66 @@
+# manifest.yaml — <Tool Name>
+# Validated against schemas/handoff/tool-manifest.schema.json
+
+name: REPLACE_ME                     # must match the directory name
+version: 0.0.0                        # tool's version
+upstream:
+  repo: https://github.com/REPLACE/REPLACE
+  pinned_sha: REPLACE_WITH_FULL_SHA
+  license: REPLACE                    # e.g., BSD-3-Clause, Apache-2.0
+
+category: REPLACE                     # e.g., simulation, synthesis, verification, profiling
+stage: REPLACE                        # which pipeline stage this tool belongs to
+
+binaries:
+  - bin/REPLACE                       # primary binary, relative to tool package root
+  # - bin/REPLACE_alt                 # optional additional binaries
+
+provides_skills:
+  - SKILL.md
+
+schemas:
+  input: config/schemas/input.schema.json
+  results: config/schemas/results.schema.json
+
+agent_scope:
+  paths:
+    - /opt/archpipe/tools/REPLACE     # the tool package itself
+  env:
+    EXAMPLE_VAR: /opt/archpipe/tools/REPLACE/share
+  path_additions:
+    - /opt/archpipe/tools/REPLACE/bin
+
+disk_size_mb: 0                       # approximate installed size
+gpu_required: false
+addon: false                          # true if installed via 'archpipe install'
+depends_on: []                        # other tool packages this needs
+
+determinism_class: deterministic      # deterministic | stochastic-bounded | wall-clock-dependent
+
+timeout_policy:
+  wall_clock_max: 24h
+  no_progress_max: 30m
+  expected_duration: 1h
+  progress_signal:
+    type: stdout_pattern              # or log_file_watcher, heartbeat_hook
+    pattern: 'REPLACE'                # regex matching periodic output
+    interval_warning: 10m
+    interval_kill: 30m
+
+failure_policy:
+  on_tool_crash:
+    action: agent_debug
+    agent_tier: tier1_local
+    max_iterations: 5
+    max_tokens: 200000
+    escalate_to: tier2_claude
+    tier2_max_iterations: 2
+    tier2_max_tokens: 75000
+    fallback: surface_to_architect
+  on_timeout:
+    action: surface_to_architect
+  on_validation_failure:
+    action: agent_debug
+    agent_tier: tier1_local
+    max_iterations: 2
+    fallback: surface_to_architect
